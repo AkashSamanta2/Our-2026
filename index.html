@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our 2026, Pagli</title>
+<meta name="claude:search" content="A romantic year-in-review page. You tap through chapters of photos, a timeline and a love letter with music, ending in a New Year countdown.">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#071126;--paper:#f6e8c8;--ink:#3a2418;--gold:#f2c14e;--rose:#c8385a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.st{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #f2c14e88;animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.15}}
+.candle{position:absolute;width:7px;height:34px;border-radius:2px;background:#eadfc4;opacity:.75;animation:bob 4s ease-in-out infinite alternate}.candle:before{content:'';position:absolute;left:0;top:-13px;width:7px;height:12px;border-radius:50% 50% 45% 45%;background:#ffb52e;box-shadow:0 0 18px 8px #ffb52e66}@keyframes bob{to{transform:translateY(-16px)}}
+body{background:radial-gradient(circle at 80% 8%,#cfe4ff55,transparent 22%),linear-gradient(#050b1f,#0d2340 60%,#17323a) fixed;background-color:var(--night);color:var(--paper);font:17px/1.65 Nunito,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:460px;margin:auto;padding:28px 18px 130px}
+section{display:none;text-align:center}section.on{display:block;animation:in .7s}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+h1,h2{font-family:'IM Fell English',serif;font-weight:400;line-height:1.2;color:var(--gold);margin:8px 0 14px}h1{font-size:2.7rem}h2{font-size:2rem}
+button{font:700 1rem Nunito,sans-serif;border:0;border-radius:40px;padding:14px 26px;background:var(--rose);color:#fff;cursor:pointer}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid var(--gold)}
+.seal{width:110px;height:110px;margin:28px auto;font-size:2.2rem;border-radius:50%;box-shadow:0 0 0 8px #c8385a44,0 0 40px var(--rose)}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 18px;margin:16px 0;font:1.2rem/1.6 'IM Fell English',serif;text-align:left}
+.date{font-weight:700;color:var(--rose);display:block}.paper p+p{margin-top:14px}
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0}
+figure{flex:0 0 84%;scroll-snap-align:center;background:#fffaf0;color:var(--ink);padding:8px 8px 12px;font:italic 1.05rem 'IM Fell English',serif}
+figure img{width:100%;height:56vh;object-fit:contain;background:#241a22;display:block;margin-bottom:8px}
+nav{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;gap:12px;align-items:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#071126ee}
+nav button{padding:11px 22px}#mute{background:#fff2;padding:11px 16px}
+.f{position:fixed;top:-40px;pointer-events:none;animation:fall 8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.f{display:none}}
+</style>
+<main></main>
+<nav><button id="back">Back</button><button id="mute" aria-label="Play or pause music">♫</button><button id="next">Next</button></nav>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<script>
+const deck=a=>'<div class="deck">'+a.map(([n,c])=>`<figure><img src="p${n}.jpg" alt="${c}">${c}</figure>`).join('')+'</div><p>Swipe for more</p>';
+const paper=h=>'<div class="paper">'+h+'</div>';
+const pages=[
+`<h1>For my Pagli ❤️</h1><p>A little magic from our 2026, made only for you.</p><button class="seal" id="open" aria-label="Open your letter">✨</button><p>Tap the seal to open. Turn your sound on.</p>`,
+`<h2>It started with Harry Potter</h2><p>We already knew each other. Then one conversation about a boy wizard led to another, and another.</p>`+paper(`<p><span class="date">2 April</span>We started talking, officially.</p><p><span class="date">14 June</span>We officially met, just us (that earlier time with friends was only the trailer).</p><p><span class="date">31 August</span>I proposed to you.</p><p><span class="date">2 September</span>You said yes. Best spell ever cast.</p><p><span class="date">13 to 15 October</span>Kolkata, Durga Puja, and us.</p>`),
+`<h2>Meeting you 🌷</h2>`+deck([[2,"You, me, and all that green"],[1,"Your selfie, my favourite view"],[0,"Us, painted like a storybook"]]),
+`<h2>Our Durga Puja 🌺</h2><p>Three days I would live again and again.</p>`+deck([[17,"13 October, where our Puja began"],[18,"The way you look at me"],[4,"My Dugga Maa"],[3,"Lost in the Puja crowd, found in you"],[16,"Mirror, mirror"],[5,"Right where you belong"],[7,"Your hand in mine"],[6,"Sleep, baccha. I’ve got you"]]),
+`<h2>Us, across the screen 🌻</h2><p>Miles apart, still my whole evening.</p>`+deck([[8,"That smile, Cutuuuuu"],[12,"My Khepi, all wrapped up"],[13,"Good girl in blue"],[14,"Ms. Khepuchondro in full volume"],[15,"Vundu face"],[11,"Sleepy Sona"],[9,"Too close, Chagli. Stay there"]]),
+`<h2>My blessings</h2>`+paper(`<p>🌹 You accepted me. On 2 September my biggest wish came true.</p><p>🌻 You gave me someone to dream with: a whole life together, full of love, kisses, hugs and everything.</p><p>🌷 You gave me 2 April, the day a simple conversation became our story.</p><p>🌹 You gave me 14 June, and a face I could finally call my favourite place.</p><p>🌻 You gave me a Durga Puja I will carry every autumn of my life.</p><p>🌷 You turned ordinary video calls into the best part of my day: your smiles, your funny faces, your sleepy eyes.</p><p>🌹 You let me call you Pagli, Khepi, Sona, Cutuuuuu, and still stayed.</p><p>🌻 You are my calm, my noise, my Dugga Maa and my Baccha, all in one.</p><p>🌷 What do I love about you? Literally everything. And the greatest blessing is that there is more of you waiting in 2027.</p>`),
+`<h2>To 2027, with you</h2>`+paper(`<p>My Babbbyyyy,</p><p>You are my everything. I literally can’t think of anything without you.</p><p><i>“Phasa liya hai ab tune mujhe; Abhi bhi main udna chata hu, daurna chata hu, lekin 2 ticketo par; Duniya ka kona kona dekhna chata hu, lekin tere haath pakad kar...”</i><br>(Yeh Jawaani Hai Deewani)</p><p>So here is my 2027 promise: two tickets, one hand to hold, and me beside you. Always.</p><p>I love you a lot.<br>Yours, Pagla ❤️</p>`),
+`<h1>Always, Pagli ❤️</h1><p>🌹🌻🌷🌹🌻🌷</p>`+deck([[18,"2026 gave me you"]])+`<h2 id="count"></h2><button id="love">Send me a hug 🤗</button><p id="msg" aria-live="polite"></p>`];
+const m=document.querySelector('main'),nav=document.querySelector('nav'),a=document.getElementById('song');
+m.innerHTML=pages.map(p=>'<section>'+p+'</section>').join('');
+const s=[...m.children];let i=0;
+function rain(n){for(let k=0;k<n;k++){const e=document.createElement('span');e.className='f';e.textContent=['🌹','🌻','🌷','✨'][k%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*2+'s';document.body.append(e);setTimeout(()=>e.remove(),11000)}}
+function go(n){i=n;s.forEach((x,k)=>x.classList.toggle('on',k==i));nav.style.display=i?'flex':'none';document.getElementById('next').textContent=i==s.length-1?'Replay':'Next';scrollTo(0,0);rain(28)}
+document.getElementById('open').onclick=()=>{a.play().catch(()=>{});go(1)};
+document.getElementById('next').onclick=()=>go(i==s.length-1?0:i+1);
+document.getElementById('back').onclick=()=>go(i-1);
+document.getElementById('mute').onclick=()=>a.paused?a.play():a.pause();
+const hugs=["Tight hug, Pagli 🤗","A kiss on your forehead 😘","Mumummm, one more!","Baaje meye, you want more? Take all of them ❤️"];let h=0;
+document.getElementById('love').onclick=()=>{document.getElementById('msg').textContent=hugs[h++%4];rain(50)};
+function tick(){const t=Math.floor((new Date('2027-01-01T00:00:00+05:30')-Date.now())/1000);document.getElementById('count').textContent=t>0?`2027 with you in ${Math.floor(t/3600)}h ${Math.floor(t/60)%60}m ${t%60}s`:'Happy New Year, my love'}
+const sky=document.createElement('div');sky.className='sky';document.body.prepend(sky);
+function put(c,x,y,d){const e=document.createElement('i');e.className=c;e.style.cssText=`left:${x}%;top:${y}%;animation-delay:-${d}s`;sky.append(e)}
+for(let k=0;k<70;k++)put('st',Math.random()*100,Math.random()*100,Math.random()*3);
+[[4,12],[92,22],[7,48],[93,60],[3,76],[90,82]].forEach(([x,y],k)=>put('candle',x,y,k));
+setInterval(()=>{if(!document.hidden)rain(3)},1500);
+tick();setInterval(tick,1000);go(0);
+</script>
